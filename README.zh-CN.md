@@ -12,7 +12,7 @@
 
 ### 前端框架
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
 
 ---
 
@@ -141,7 +141,7 @@ git clone https://github.com/gentleman-org/antfe.git
 cd antfe
 
 # 安装依赖
-npm install
+npm ci
 
 # 启动开发服务器
 npm run dev
@@ -156,12 +156,10 @@ npm run start
 ### 3. 开发脚本
 
 ```bash
-# 代码检查和格式化
-npm run lint              # 运行 ESLint + Prettier
-npm run lint:pretty       # 快速格式化
-
-# 生成变更日志
-npm run log               # 基于 Git 提交生成 CHANGELOG
+npm run check             # 运行 ESLint 和 TypeScript 检查
+npm run lint              # 运行 ESLint
+npm run typecheck         # 生成 Next.js 路由类型并检查 TypeScript
+npx prettier --write package.json  # 格式化指定文件
 ```
 
 ---

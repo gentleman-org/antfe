@@ -2,18 +2,21 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Next.js 15 App Router app. Use `app/[locale]/` for localized community pages, `app/api/**/route.ts` for API handlers, and `app/(me)/<handle>/` for personal pages. Personal profiles are registered by adding `me.json` inside each `app/(me)/*/` directory. Shared UI lives in `components/` (`ui/`, `layout/`, `provider/`, `mdx/`), reusable logic lives in `lib/`, static JSON and images live in `public/`, and global styles are in `styles/globals.css`.
+This repository is a Next.js 16 App Router app. Use `app/[locale]/` for localized community pages, `app/api/**/route.ts` for API handlers, and `app/(me)/<handle>/` for personal pages. Personal profiles are registered by adding `me.json` inside each `app/(me)/*/` directory. Shared UI lives in `components/` (`ui/`, `layout/`, `provider/`, `mdx/`), reusable logic lives in `lib/`, static JSON and images live in `public/`, and global styles are in `styles/globals.css`.
+
+For Next.js APIs and conventions, consult the docs for the installed version in `node_modules/next/dist/docs/`.
 
 ## Build, Test, and Development Commands
 
-- `npm install`: install dependencies from `package-lock.json`.
+- `npm ci`: install dependencies from `package-lock.json`.
 - `npm run dev`: start the local dev server with Turbopack.
-- `npm run build`: create a production build; use this as the main pre-PR verification step.
+- `npm run build`: create a production build with Turbopack and build the Serwist route.
 - `npm run start`: run the production build locally.
-- `npm run lint`: run the staged-file lint and format pipeline used by Husky.
-- `npm run log`: regenerate `CHANGELOG.md` from commit history.
+- `npm run lint`: run ESLint across the repository.
+- `npm run typecheck`: generate Next.js route types and check TypeScript.
+- `npm run check`: run lint and type checks together.
 
-For full-repo checks, run `npx eslint .` and `npx prettier --check .`.
+To format an edited file, run `npx prettier --write <file>`.
 
 ## Coding Style & Naming Conventions
 
@@ -25,7 +28,7 @@ There is no dedicated automated test suite checked in yet, and no coverage gate 
 
 ## Commit & Pull Request Guidelines
 
-Commit messages follow Conventional Commits enforced by `commitlint`, for example `feat: add qinghuan personal page`. Allowed types include `feat`, `fix`, `docs`, `refactor`, `build`, `ci`, `test`, and `chore`; keep the header under 108 characters. Pull requests should explain scope, link related issues, list changed routes or APIs, and include screenshots for UI changes. Call out locale updates, new assets in `public/`, and any new `app/(me)/*/me.json` entries explicitly.
+Pull requests should explain scope, link related issues, list changed routes or APIs, and include screenshots for UI changes. Call out locale updates, new assets in `public/`, and any new `app/(me)/*/me.json` entries explicitly.
 
 ## 协作约定
 

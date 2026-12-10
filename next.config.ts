@@ -1,17 +1,7 @@
 import type { NextConfig } from 'next';
-import withSerwistInit from '@serwist/next';
+import { withSerwist } from '@serwist/turbopack';
 import createNextIntlPlugin from 'next-intl/plugin';
 import createMDX from '@next/mdx';
-
-const revision = crypto.randomUUID();
-
-const withSerwist = withSerwistInit({
-  cacheOnNavigation: true,
-  swSrc: 'app/sw.ts',
-  swDest: 'public/sw.js',
-  additionalPrecacheEntries: [{ url: '/~offline', revision }],
-  disable: process.env.NODE_ENV === 'development',
-});
 
 const withNextIntl = createNextIntlPlugin('./lib/i18n/request.ts');
 const allowedDevOrigins = Array.from(
@@ -32,21 +22,21 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // 仓库维护自己的 AGENTS.md，开发启动时不追加框架生成的段落。
+  agentRules: false,
   reactStrictMode: true,
   allowedDevOrigins,
   // 支持 .mdx 文件扩展名
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   // experimental features
   experimental: {
+    agentUpgrade: false,
     // enable progressive page rendering (PPR) - requires canary version
     // ppr: 'incremental',
     // enable React compiler
     // reactCompiler: true,
     // enable LightningCSS
     // useLightningcss: true,  // can not work with postcss
-    // enable view transition
-    viewTransition: true,
     // enable CSS code splitting
     cssChunking: true,
     // optimize common package imports
@@ -78,6 +68,10 @@ const nextConfig: NextConfig = {
   },
   // configure security headers
   headers: async () => [
+    {
+      source: '/serwist/:path*',
+      headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }],
+    },
     {
       source: '/(.*)',
       headers: [

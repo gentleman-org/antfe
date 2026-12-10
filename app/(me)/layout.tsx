@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { ThemeProvider } from 'next-themes';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/sonner';
-import { ThemeProvider } from '~/components/provider/themeProvider';
 import { SWRProvider } from '~/components/provider/swrProvider';
+import { PWAProvider } from '~/components/provider/pwaProvider';
 import Script from 'next/script';
 
 const geistSans = Geist({
@@ -30,25 +31,9 @@ export const metadata: Metadata = {
     template: '%s | AntFE Developer Community',
   },
   description: 'Personal homepage in AntFE Developer Community',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
-  themeColor: THEME_COLORS,
 };
 
-// only use generateViewport when you need to dynamically generate based on parameters
-// if the configuration is exactly the same, you can consider deleting this function
-export function generateViewport() {
-  // if you don't need to dynamically generate different configurations based on locale, you can delete this function
-  // or add specific locale logic here
-  return {
-    // use constant to avoid repetition
-    themeColor: THEME_COLORS,
-  };
-}
+export const viewport: Viewport = { themeColor: THEME_COLORS };
 
 export default async function LocaleLayout({
   children,
@@ -57,32 +42,15 @@ export default async function LocaleLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* prevent flashing */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                (function() {
-                  var savedTheme = localStorage.getItem('theme')
-                  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-                  var theme = savedTheme || 'system'
-                  var resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme
-                  document.documentElement.classList.add(resolved)
-                  document.documentElement.style.colorScheme = resolved
-                })()
-              } catch(e) { console.error(e) }
-            `,
-          }}
-        />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ThemeProvider>
-          <SWRProvider>
-            {children}
-            <Toaster />
-          </SWRProvider>
-        </ThemeProvider>
+        <PWAProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <SWRProvider>
+              {children}
+              <Toaster />
+            </SWRProvider>
+          </ThemeProvider>
+        </PWAProvider>
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ3Q906J1Z" />
         <Script
           id="gtag-init"

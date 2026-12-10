@@ -12,7 +12,7 @@
 
 ### Frontend Framework
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
 
 ---
 
@@ -141,7 +141,7 @@ git clone https://github.com/gentleman-org/antfe.git
 cd antfe
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
@@ -156,12 +156,10 @@ npm run start
 ### 3. Development Scripts
 
 ```bash
-# Code checking and formatting
-npm run lint              # Run ESLint + Prettier
-npm run lint:pretty       # Quick formatting
-
-# Generate changelog
-npm run log               # Generate CHANGELOG based on Git commits
+npm run check             # Run ESLint and TypeScript checks
+npm run lint              # Run ESLint
+npm run typecheck         # Generate Next.js route types and check TypeScript
+npx prettier --write package.json  # Format a specific file
 ```
 
 ---

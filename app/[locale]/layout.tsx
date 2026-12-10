@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { ThemeProvider } from 'next-themes';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/sonner';
-import { ThemeProvider } from '~/components/provider/themeProvider';
 import { Locale, routing } from '~/lib/i18n/routing';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { SWRProvider } from '~/components/provider/swrProvider';
+import { PWAProvider } from '~/components/provider/pwaProvider';
 import Script from 'next/script';
 
 const geistSans = Geist({
@@ -65,34 +66,17 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <head>
-        {/* prevent flashing */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                (function() {
-                  var savedTheme = localStorage.getItem('theme')
-                  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-                  var theme = savedTheme || 'system'
-                  var resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme
-                  document.documentElement.classList.add(resolved)
-                  document.documentElement.style.colorScheme = resolved
-                })()
-              } catch(e) { console.error(e) }
-            `,
-          }}
-        />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <NextIntlClientProvider messages={messages}>
-          <ThemeProvider>
-            <SWRProvider>
-              {children}
-              <Toaster />
-            </SWRProvider>
-          </ThemeProvider>
-        </NextIntlClientProvider>
+        <PWAProvider>
+          <NextIntlClientProvider messages={messages}>
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+              <SWRProvider>
+                {children}
+                <Toaster />
+              </SWRProvider>
+            </ThemeProvider>
+          </NextIntlClientProvider>
+        </PWAProvider>
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ3Q906J1Z" />
         <Script
           id="gtag-init"

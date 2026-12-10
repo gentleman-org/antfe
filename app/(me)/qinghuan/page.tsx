@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { FileText, Github, Loader2, AlertCircle, ExternalLink, Code, Tag } from 'lucide-react';
+import useSWR from 'swr';
+import { fetchAPI } from '~/lib/http';
 
 interface BlogItem {
   repo: string;
@@ -21,47 +22,21 @@ interface BlogData {
   };
 }
 
+async function fetchBlogs(url: string): Promise<BlogItem[]> {
+  const response: BlogData = await fetchAPI<BlogData>(url, {
+    method: 'POST',
+    body: { repos: ['rag-server', 'novel-server'] },
+  });
+
+  if (!response.success || !response.data) {
+    throw new Error('Failed to load blogs');
+  }
+
+  return response.data.filter((blog) => blog.success);
+}
+
 export default function QinghuanBlogPage() {
-  const [blogs, setBlogs] = useState<BlogItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchBlogs = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const response = await fetch('/api/github/qinghuan', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          repos: ['rag-server', 'novel-server'],
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data: BlogData = await response.json();
-
-      if (data.success && data.data) {
-        setBlogs(data.data.filter((blog) => blog.success));
-      } else {
-        setError('Failed to load blogs');
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error occurred');
-      console.error('Error fetching blogs:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
+  const { data: blogs = [], isLoading, error, mutate } = useSWR<BlogItem[], Error>('/api/github/qinghuan', fetchBlogs, { shouldRetryOnError: false });
 
   const handleBlogClick = (blog: BlogItem) => {
     if (blog.url) {
@@ -69,7 +44,7 @@ export default function QinghuanBlogPage() {
     }
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
         <div className="container mx-auto px-4 py-16">
@@ -97,9 +72,9 @@ export default function QinghuanBlogPage() {
                   <AlertCircle className="h-12 w-12 text-red-600 dark:text-red-400" />
                 </div>
                 <h2 className="text-2xl font-bold text-red-900 dark:text-red-100">Oops! Something went wrong</h2>
-                <p className="text-center text-red-700 dark:text-red-300">{error}</p>
+                <p className="text-center text-red-700 dark:text-red-300">{error.message}</p>
                 <button
-                  onClick={fetchBlogs}
+                  onClick={() => void mutate()}
                   className="mt-4 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl">
                   Try Again
                 </button>

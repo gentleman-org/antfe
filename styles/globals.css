@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@plugin "tailwindcss-animate";
+@plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -126,14 +126,6 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* Theme transition animation */
-.theme-transition * {
-  transition:
-    background-color 0.3s ease-in-out,
-    color 0.3s ease-in-out,
-    border-color 0.3s ease-in-out;
 }
 
 /* Optional: Add fade in/out animation */
@@ -722,10 +714,6 @@ html {
   .gradient-text-animated,
   .liquid-indicator {
     animation: none;
-  }
-
-  .theme-transition * {
-    transition: none;
   }
 
   .liquid-glass-button,

@@ -128,10 +128,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       );
     },
     img: ({ src, alt, ...props }) => (
-      <div className="my-6">
+      <span className="my-6 block">
         <Image src={src || ''} alt={alt || ''} width={800} height={400} className="rounded-lg shadow-md" {...props} />
-        {alt && <p className="text-muted-foreground mt-2 text-center text-sm">{alt}</p>}
-      </div>
+        {alt && <span className="text-muted-foreground mt-2 block text-center text-sm">{alt}</span>}
+      </span>
     ),
 
     // UI 组件
