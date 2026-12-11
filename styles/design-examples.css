@@ -1,0 +1,126 @@
+/* 所有示例继续复用生产组件；尺寸对照与按钮变体按设计稿分组呈现。 */
+.design-button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.design-button-section + .design-button-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.design-demo-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.design-demo-section-heading strong {
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 600;
+}
+.design-button-variants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.design-button-variants > div {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.design-button-variants .ui-button {
+  width: 100%;
+  padding-inline: 8px;
+}
+.design-button-variants > div > span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.design-control-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.design-control-size-row {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 40px 40px 40px auto;
+  align-items: center;
+  gap: 8px;
+}
+.design-control-size-row > span {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.design-control-size-row strong {
+  color: var(--foreground);
+  font-weight: 550;
+}
+.design-choice {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+.design-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.design-lab-grid > section {
+  min-width: 0;
+}
+.design-lab-grid h2,
+.design-utility-list h2,
+.design-extension-list h2,
+.design-extension-list h3 {
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.design-lab-stage {
+  display: flex;
+  min-height: 220px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--surface);
+  perspective: 800px;
+}
+.design-lab-stage > div {
+  max-width: 100%;
+}
+.design-utility-list,
+.design-extension-list {
+  display: grid;
+  gap: 32px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.design-utility-list > section,
+.design-extension-list > section {
+  min-width: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.design-utility-list > section {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}

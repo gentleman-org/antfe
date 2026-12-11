@@ -1,16 +1,17 @@
-'use client';
-
-import Error from 'next/error';
-
-// This page renders when a route like `/unknown.txt` is requested.
-// In this case, the layout at `app/[locale]/layout.tsx` receives
-// an invalid value as the `[locale]` param and calls `notFound()`.
+import { ButtonLink } from '~/components/baseui/button';
+import Link from 'next/link';
+import '~/styles/globals.css';
 
 export default function GlobalNotFound() {
   return (
     <html lang="en">
       <body>
-        <Error statusCode={404} />;
+        <main className="ant-content">
+          <h1 className="text-4xl font-bold">Page not found</h1>
+          <ButtonLink render={<Link href="/" />} className="mt-6">
+            AntFE
+          </ButtonLink>
+        </main>
       </body>
     </html>
   );

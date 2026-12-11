@@ -40,19 +40,11 @@ const nextConfig: NextConfig = {
     // enable CSS code splitting
     cssChunking: true,
     // optimize common package imports
-    optimizePackageImports: [
-      'react',
-      'react-dom',
-      'lucide-react',
-      'next-intl',
-      'zustand',
-      'sonner',
-      'tailwind-merge',
-      '@radix-ui/react-dialog',
-      '@radix-ui/react-dropdown-menu',
-      '@radix-ui/react-slot',
-      'class-variance-authority',
-    ],
+    optimizePackageImports: ['react', 'react-dom', 'lucide-react', 'next-intl', 'zustand', 'tailwind-merge', 'class-variance-authority'],
+  },
+  async rewrites() {
+    const origin = process.env.COMMUNITY_API_ORIGIN;
+    return origin ? [{ source: '/api/v1/:path*', destination: origin.replace(/\/$/, '') + '/api/v1/:path*' }] : [];
   },
   // configure image optimization
   images: {

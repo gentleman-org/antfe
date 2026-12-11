@@ -1,0 +1,77 @@
+/* 共用控件沿用站点语义色，尺寸、浮层和品牌色在此扩展。 */
+:root {
+  --surface: var(--card);
+  --surface-raised: var(--card);
+  --surface-muted: var(--muted);
+  --surface-strong: color-mix(in oklab, var(--muted) 85%, var(--foreground));
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--muted-foreground);
+  --border-subtle: var(--border);
+  --border-strong: color-mix(in oklab, var(--border) 75%, var(--foreground));
+  --primary-text: var(--primary);
+  --primary-border: color-mix(in oklab, var(--primary) 33%, transparent);
+  --primary-hover: color-mix(in oklab, var(--primary) 90%, var(--foreground));
+  --selection: color-mix(in oklab, var(--primary) 12%, transparent);
+  --gradient-start: var(--brand-blue);
+  --gradient-middle: var(--brand-violet);
+  --gradient-end: var(--brand-pink);
+  --gradient-accent: linear-gradient(115deg, var(--gradient-start), var(--gradient-middle) 52%, var(--gradient-end));
+  --gradient-heading: var(--gradient-accent);
+  --success: #15803d;
+  --warning: #a44d0b;
+  --info: #1d4ed8;
+  --overlay: #0f172a82;
+  --shadow-resting: 0 1px 2px #0f172a0d;
+  --shadow-raised: 0 6px 20px #0f172a0d;
+  --shadow-floating: 0 16px 42px #0f172a25, 0 2px 8px #0f172a16;
+  --field-focus-shadow: 0 0 0 3px var(--selection);
+  --select-chevron: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E');
+  --radius-control: 12px;
+  --radius-panel: 16px;
+  --radius-dialog: 22px;
+  --radius-surface: 16px;
+  /* 项目统一控件高度：小型28px、默认34px、大型40px。 */
+  --control-small: 28px;
+  --control-default: 34px;
+  --control-large: 40px;
+  --control-hit-area: 44px;
+  --component-gap: 8px;
+  --component-padding: 12px;
+  --surface-padding: 24px;
+  --surface-gap: 20px;
+  --font-body: 14px;
+  --font-control: 13px;
+  --font-field: 13px;
+  --control-font: 13px;
+  --control-icon: 15px;
+  --font-caption: 12px;
+  --font-badge: 12px;
+  --font-control-line-height: 20px;
+  --page-title-size: 28px;
+  --panel-title-size: 18px;
+  --dialog-title-size: 20px;
+  --prose-heading-1: 28px;
+  --prose-heading-2: 22px;
+  --prose-heading-3: 18px;
+  --site-header-height: 64px;
+  --workspace-toolbar-height: 48px;
+  --header-blur: 16px;
+  --surface-blur: 0px;
+  --shadow-color: #0000000a;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --duration-fast: 180ms;
+  --duration-standard: 240ms;
+  --duration-considered: 400ms;
+}
+
+.dark {
+  --success: #86efac;
+  --warning: #fcd34d;
+  --info: #93c5fd;
+  --overlay: #020617bd;
+  --shadow-raised: 0 6px 20px #0003;
+  --shadow-floating: 0 16px 48px #0008;
+  --select-chevron: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E');
+}

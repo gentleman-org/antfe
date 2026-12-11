@@ -1,8 +1,8 @@
 import type { MDXComponents } from 'mdx/types';
-import { Badge } from '~/components/ui/badge';
-import { Button } from '~/components/ui/button';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '~/components/ui/accordion';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
+import { Badge } from '~/components/baseui/badge';
+import { Button } from '~/components/baseui/button';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '~/components/baseui/accordion';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '~/components/baseui/dialog';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Github, Twitter, Linkedin, Mail, ExternalLink, Info, AlertTriangle, AlertCircle, CheckCircle } from 'lucide-react';

@@ -1,7 +1,7 @@
 // lib/http/client.ts - client-side hooks
 import useSWR, { SWRConfiguration, SWRResponse } from 'swr';
 import useSWRMutation, { SWRMutationConfiguration, SWRMutationResponse } from 'swr/mutation';
-import { toast } from 'sonner';
+import { notify } from '~/lib/ui/notifications';
 import { fetchAPI, FetchOptions, ApiError } from './fetch';
 
 // common request options
@@ -22,8 +22,12 @@ export interface MutationOptions<Data = unknown> extends RequestOptions {
 }
 
 // extended SWRMutationConfiguration type
-export interface ExtendedMutationConfiguration<Data = unknown, Error = unknown, SWRKey extends string = string, Args = unknown>
-  extends SWRMutationConfiguration<Data, Error, SWRKey, Args> {
+export interface ExtendedMutationConfiguration<Data = unknown, Error = unknown, SWRKey extends string = string, Args = unknown> extends SWRMutationConfiguration<
+  Data,
+  Error,
+  SWRKey,
+  Args
+> {
   showErrorToast?: boolean;
 }
 
@@ -41,7 +45,7 @@ export function useQuery<T>(url: string | null | undefined, options: GetOptions 
     ...config,
     onError: (error, key, config) => {
       if (showErrorToast) {
-        toast.error(error.message);
+        notify.error(error.message);
       }
 
       if (config?.onError) {
@@ -89,7 +93,7 @@ export function useMutation<T, D = unknown>(
     ...restOptions,
     onError: (error, key, config) => {
       if (showErrorToast) {
-        toast.error(error.message);
+        notify.error(error.message);
       }
 
       if (onError) {

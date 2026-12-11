@@ -1,0 +1,311 @@
+/* 复合组件共享的视觉层；状态由React与底层原语驱动。 */
+.ui-state-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ui-state-label svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.ui-action-shell {
+  display: inline-flex;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.ui-control-group .ui-button {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(var(--radius-control) - 4px);
+  background: transparent;
+}
+.ui-input-wrap {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.ui-input-wrap > [data-slot='input'] {
+  padding-right: 44px;
+}
+.ui-input-end {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.ui-search-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  width: 100%;
+}
+.ui-search-wrap > svg {
+  position: absolute;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+.ui-search-wrap > [data-slot='input'] {
+  padding-inline: 40px;
+}
+.ui-search-wrap > .ui-input-end {
+  right: 0;
+}
+.ui-confirm {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.ui-confirm-prompt {
+  white-space: nowrap;
+  font-size: 14px;
+}
+.ui-confirm .ui-button {
+  border-radius: 14px;
+}
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.ui-chip button {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 6px;
+}
+.ui-chip button:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.ui-chip svg {
+  width: 12px;
+  height: 12px;
+}
+.ui-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: var(--control-height);
+  align-items: center;
+  padding: 0 var(--control-padding);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+.ui-tag-input:focus-within {
+  border-color: var(--primary-border);
+  background: var(--surface);
+  box-shadow: var(--field-focus-shadow);
+}
+/* 标签及删除按钮随外框收缩，紧凑规格不能被内部固定高度撑大。 */
+.ui-tag-input > .ui-chip {
+  height: calc(var(--control-height) - 6px);
+  padding-block: 0;
+  line-height: 16px;
+}
+.ui-tag-input > .ui-chip button {
+  width: min(20px, calc(var(--control-height) - 10px));
+  height: min(20px, calc(var(--control-height) - 10px));
+}
+.ui-tag-input > input {
+  min-width: 80px;
+  flex: 1;
+  width: 80px;
+  background: transparent;
+  outline: 0;
+  font-size: var(--control-font);
+  line-height: 20px;
+}
+.ui-dropzone {
+  display: grid;
+  position: relative;
+  min-height: 156px;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--surface-muted);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 160ms,
+    background 160ms;
+}
+.ui-dropzone[data-drag='true'] {
+  border-color: var(--primary-text);
+  background: var(--selection);
+}
+.ui-dropzone[data-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.ui-file-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ui-file-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.ui-file-row > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-counter {
+  display: inline-flex;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ui-counter-column {
+  display: inline-block;
+  position: relative;
+}
+.ui-sortable-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.ui-sortable-row[data-dragging='true'] {
+  z-index: 10;
+  box-shadow: var(--shadow-floating);
+}
+.ui-sortable-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.ui-sortable-handle:active {
+  cursor: grabbing;
+}
+.ui-number-field {
+  display: flex;
+  align-items: center;
+  height: var(--control-height);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+.ui-number-field:focus-within {
+  border-color: var(--primary-border);
+  background: var(--surface);
+  box-shadow: var(--field-focus-shadow);
+}
+.ui-number-step {
+  display: grid;
+  place-items: center;
+  width: calc(var(--control-height) - 2px);
+  height: 100%;
+  flex-shrink: 0;
+}
+.ui-number-field input {
+  width: 100%;
+  min-width: 40px;
+  text-align: center;
+  background: transparent;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.ui-date-panel {
+  width: auto;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+}
+.ui-date-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.ui-avatar-upload {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+.ui-avatar-upload:is([data-drag='true'], :focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.ui-avatar-upload[data-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ui-avatar-upload-action {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  background: var(--surface-raised);
+}
+.ui-code-block {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.ui-code-block :is(.hljs-keyword, .hljs-literal) {
+  color: var(--chart-3);
+}
+.ui-code-block :is(.hljs-string, .hljs-attr) {
+  color: var(--chart-2);
+}
+.ui-code-block :is(.hljs-number, .hljs-title) {
+  color: var(--chart-1);
+}
+.ui-code-block .hljs-comment {
+  color: var(--text-muted);
+}
+@media (max-width: 480px) {
+  .ui-confirm {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .ui-confirm-prompt {
+    white-space: normal;
+  }
+}

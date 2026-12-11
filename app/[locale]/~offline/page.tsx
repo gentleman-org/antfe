@@ -1,18 +1,17 @@
-// app/[locale]/~offline/page.tsx
-import { useTranslations } from 'next-intl';
+import { ButtonLink } from '~/components/baseui/button';
+import { getLocale } from 'next-intl/server';
 import PageLayout from '~/components/layout/pageLayout';
+import { Link } from '~/lib/i18n/navigation';
 
-export default function OfflinePage() {
-  const t = useTranslations('offline');
-
+export default async function Offline() {
+  const zh = (await getLocale()) === 'zh-CN';
   return (
     <PageLayout>
-      <div className="flex h-[70vh] flex-col items-center justify-center p-4 text-center">
-        <h1 className="mb-6 text-4xl font-bold">{t('title')}</h1>
-        <p className="mb-8 text-xl">{t('description')}</p>
-        <div className="bg-card border-border rounded-lg border p-4">
-          <p className="text-muted-foreground">{t('tips')}</p>
-        </div>
+      <div className="ant-content">
+        <h1 className="text-3xl font-bold">{zh ? '网络已断开' : 'You are offline'}</h1>
+        <ButtonLink render={<Link href="/" />} className="mt-5">
+          {zh ? '返回首页' : 'Back to home'}
+        </ButtonLink>
       </div>
     </PageLayout>
   );

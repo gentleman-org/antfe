@@ -1,106 +1,65 @@
-import { useTranslations } from 'next-intl';
+import { Avatar, AvatarFallback, AvatarImage } from '~/components/baseui/avatar';
+import { Empty, EmptyTitle } from '~/components/baseui/empty';
+import { getLocale } from 'next-intl/server';
 import PageLayout from '~/components/layout/pageLayout';
-import { getAllDevelopers } from '~/lib/developers';
-import DevelopersClient from './DevelopersClient';
+import { Input } from '~/components/baseui/input';
+import { Button, ButtonLink } from '~/components/baseui/button';
+import { Link } from '~/lib/i18n/navigation';
+import { publicRequest } from '~/features/community/server';
+import { Unavailable } from '~/features/community/feed';
+import type { Page, Person } from '~/features/community/api';
 
-export default function DevelopersPage() {
-  const t = useTranslations('developersPage');
-  const developers = getAllDevelopers();
-
-  const translations = {
-    viewProfile: t('viewProfile'),
-    joinedAt: t('joinedAt'),
-    skillTooltip: t('skillTooltip'),
-    otherSkills: t('otherSkills'),
-    visit: t('visit'),
-    subscribe: t('subscribe'),
-  };
-
+export default async function Developers({ searchParams }: { searchParams: Promise<{ query?: string; cursor?: string }> }) {
+  const { query, cursor } = await searchParams;
+  const zh = (await getLocale()) === 'zh-CN';
+  const params = new URLSearchParams();
+  if (query) params.set('query', query);
+  if (cursor) params.set('cursor', cursor);
+  const result = await publicRequest<Page<Person>>('/users?' + params.toString()).catch(() => null);
+  if (result?.nextCursor) params.set('cursor', result.nextCursor);
   return (
     <PageLayout>
-      <div className="relative">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden py-20">
-          {/* Enhanced Background decoration */}
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 via-indigo-50/40 to-purple-50/80 dark:from-blue-950/30 dark:via-indigo-950/20 dark:to-purple-950/30" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.05),transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(147,51,234,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_80%,rgba(147,51,234,0.05),transparent_50%)]" />
-          </div>
-
-          {/* Animated floating elements */}
-          <div className="absolute top-1/4 left-1/4 h-64 w-64 animate-pulse rounded-full bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-3xl" />
-          <div className="absolute right-1/4 bottom-1/4 h-80 w-80 animate-pulse rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 blur-3xl delay-1000" />
-          <div className="absolute top-3/4 left-1/3 h-48 w-48 animate-pulse rounded-full bg-gradient-to-r from-indigo-500/15 to-blue-500/15 blur-2xl delay-500" />
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="space-y-12 text-center">
-              {/* Title Section */}
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50/50 px-4 py-2 dark:border-blue-800/50 dark:bg-blue-950/30">
-                  <div className="h-2 w-2 animate-pulse rounded-full bg-blue-500"></div>
-                  <span className="text-sm font-medium text-blue-700 dark:text-blue-300">{t('communityBadge')}</span>
+      <div className="ant-content">
+        <h1 className="text-4xl font-bold">{zh ? '开发者' : 'Developers'}</h1>
+        <form className="my-5 flex gap-2">
+          <Input
+            name="query"
+            aria-label={zh ? '搜索开发者' : 'Search developers'}
+            defaultValue={query}
+            maxLength={80}
+            placeholder={zh ? '昵称、公开 ID 或 GitHub 用户名' : 'Name, public ID, or GitHub username'}
+          />
+          <Button type="submit">{zh ? '搜索' : 'Search'}</Button>
+        </form>
+        {result ? (
+          result.items.length ? (
+            result.items.map((user) => (
+              <Link className="ant-row flex items-start gap-3" key={user.userid} href={'/u/' + encodeURIComponent(user.userid)}>
+                <Avatar size="large">
+                  {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+                  <AvatarFallback>{Array.from(user.displayName.trim()).slice(0, 2).join('')}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <div className="font-semibold">
+                    {user.displayName} <span className="text-muted-foreground ml-2 font-mono text-sm">@{user.userid}</span>
+                  </div>
+                  {user.bio && <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">{user.bio}</p>}
                 </div>
-
-                <h1 className="text-5xl font-bold md:text-7xl lg:text-8xl">
-                  <span className="gradient-text-animated bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">{t('title')}</span>
-                </h1>
-
-                <div className="space-y-4">
-                  <p className="mx-auto max-w-3xl text-xl font-medium text-gray-700 md:text-2xl lg:text-3xl dark:text-gray-200">{t('subtitle')}</p>
-                  <p className="mx-auto max-w-4xl text-lg leading-relaxed text-gray-600 md:text-xl dark:text-gray-300">{t('description')}</p>
-                </div>
-              </div>
-
-              {/* Features Highlight */}
-              <div className="pt-8">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-                  {[
-                    {
-                      icon: '🚀',
-                      title: t('features.discover.title'),
-                      description: t('features.discover.description'),
-                      color: 'from-blue-500 to-cyan-500',
-                      bgColor: 'bg-blue-50/50 dark:bg-blue-950/20',
-                      borderColor: 'border-blue-200/50 dark:border-blue-800/30',
-                    },
-                    {
-                      icon: '🤝',
-                      title: t('features.connect.title'),
-                      description: t('features.connect.description'),
-                      color: 'from-green-500 to-emerald-500',
-                      bgColor: 'bg-green-50/50 dark:bg-green-950/20',
-                      borderColor: 'border-green-200/50 dark:border-green-800/30',
-                    },
-                    {
-                      icon: '💡',
-                      title: t('features.collaborate.title'),
-                      description: t('features.collaborate.description'),
-                      color: 'from-purple-500 to-violet-500',
-                      bgColor: 'bg-purple-50/50 dark:bg-purple-950/20',
-                      borderColor: 'border-purple-200/50 dark:border-purple-800/30',
-                    },
-                  ].map((feature, index) => (
-                    <div
-                      key={index}
-                      className={`group relative rounded-2xl p-6 ${feature.bgColor} ${feature.borderColor} border backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg`}>
-                      <div className="space-y-4 text-center">
-                        <div className="mb-4 text-4xl">{feature.icon}</div>
-                        <h3 className={`bg-gradient-to-r ${feature.color} bg-clip-text text-xl font-bold text-transparent md:text-2xl`}>{feature.title}</h3>
-                        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{feature.description}</p>
-                      </div>
-
-                      {/* Hover glow effect */}
-                      <div className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${feature.color} opacity-0 transition-opacity duration-300 group-hover:opacity-5`}></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <DevelopersClient developers={developers} translations={translations} />
+              </Link>
+            ))
+          ) : (
+            <Empty>
+              <EmptyTitle>{zh ? '未找到开发者。' : 'No developers found.'}</EmptyTitle>
+            </Empty>
+          )
+        ) : (
+          <Unavailable zh={zh} />
+        )}
+        {result?.nextCursor && (
+          <ButtonLink render={<Link href={'/developers?' + params.toString()} />} className="mt-5" variant="outline">
+            {zh ? '下一页' : 'Next page'}
+          </ButtonLink>
+        )}
       </div>
     </PageLayout>
   );

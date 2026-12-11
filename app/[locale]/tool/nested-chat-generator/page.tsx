@@ -4,7 +4,7 @@ import html2canvas from 'html2canvas';
 import { ArrowLeft, Download } from 'lucide-react';
 import { useRef, useState } from 'react';
 import PageLayout from '~/components/layout/pageLayout';
-import { Button } from '~/components/ui/button';
+import { Button, ButtonLink } from '~/components/baseui/button';
 import { Link } from '~/lib/i18n/navigation';
 import { LayerList, StylePanel } from './controlPanels';
 import { PreviewPanel } from './previewPanel';
@@ -142,14 +142,12 @@ export default function NestedChatGeneratorPage() {
 
   return (
     <PageLayout>
-      <main className="mx-auto w-full max-w-6xl px-4 py-8">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <Button variant="outline" asChild>
-            <Link href="/tools" className="flex items-center gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Tools
-            </Link>
-          </Button>
+      <div className="ant-shell py-8">
+        <div className="border-border mb-5 flex items-center justify-between gap-3 border-b pb-5">
+          <ButtonLink variant="outline" render={<Link href="/tools" />} className="flex items-center gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Tools
+          </ButtonLink>
           <Button onClick={exportImage} className="flex items-center gap-2">
             <Download className="h-4 w-4" />
             导出图片
@@ -157,7 +155,7 @@ export default function NestedChatGeneratorPage() {
         </div>
 
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-normal">嵌套聊天截图生成器</h1>
+          <h1 className="text-3xl font-bold tracking-tight">嵌套聊天截图生成器</h1>
         </div>
 
         <section className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
@@ -179,7 +177,7 @@ export default function NestedChatGeneratorPage() {
 
           <PreviewPanel canvasRef={canvasRef} layers={layers} mode={nestMode} scale={scale} theme={theme} />
         </section>
-      </main>
+      </div>
     </PageLayout>
   );
 }

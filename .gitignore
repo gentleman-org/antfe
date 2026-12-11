@@ -48,3 +48,4 @@ bun.lock
 public/sw*
 public/swe-worker*
 .codex
+/features/profile/registry.generated.ts

@@ -1,10 +1,10 @@
 'use client';
 
 import { MessageSquare, Plus, RotateCcw, Trash2, ZoomIn, ZoomOut } from 'lucide-react';
-import { Button } from '~/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
-import { Input } from '~/components/ui/input';
-import { Textarea } from '~/components/ui/textarea';
+import { Button } from '~/components/baseui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '~/components/baseui/card';
+import { Input } from '~/components/baseui/input';
+import { Textarea } from '~/components/baseui/textarea';
 import type { ChatLayer, ChatTheme, NestMode, ThemeName } from './types';
 
 interface StylePanelProps {
@@ -81,14 +81,14 @@ export function StylePanel({ themeName, themes, nestMode, nestModeLabels, scale,
           ))}
         </div>
         <div className="flex items-center gap-1 rounded-lg border p-1">
-          <Button variant="ghost" size="sm" onClick={() => onScaleChange(nextScale(scale, 'out'))} className="h-8 w-8 p-0">
+          <Button variant="ghost" size="small" onClick={() => onScaleChange(nextScale(scale, 'out'))} className="h-8 w-8 p-0">
             <ZoomOut className="h-4 w-4" />
           </Button>
           <span className="min-w-16 flex-1 text-center text-sm tabular-nums">{Math.round(scale * 100)}%</span>
-          <Button variant="ghost" size="sm" onClick={() => onScaleChange(nextScale(scale, 'in'))} className="h-8 w-8 p-0">
+          <Button variant="ghost" size="small" onClick={() => onScaleChange(nextScale(scale, 'in'))} className="h-8 w-8 p-0">
             <ZoomIn className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => onScaleChange(1)} className="h-8 w-8 p-0" title="重置缩放">
+          <Button variant="ghost" size="small" onClick={() => onScaleChange(1)} className="h-8 w-8 p-0" title="重置缩放">
             <RotateCcw className="h-4 w-4" />
           </Button>
         </div>
@@ -104,7 +104,7 @@ function LayerEditor({ layer, index, layers, onRemoveLayer, onUpdateLayer, onAva
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm">第 {index + 1} 层</CardTitle>
           {layers.length > 1 && (
-            <Button variant="ghost" size="sm" onClick={() => onRemoveLayer(layer.id)} className="h-8 w-8 p-0 text-red-500 hover:text-red-600">
+            <Button variant="ghost" size="small" onClick={() => onRemoveLayer(layer.id)} className="h-8 w-8 p-0 text-red-500 hover:text-red-600">
               <Trash2 className="h-4 w-4" />
             </Button>
           )}
@@ -134,7 +134,7 @@ function LayerEditor({ layer, index, layers, onRemoveLayer, onUpdateLayer, onAva
           />
         </div>
         <Input value={layer.nickname} onChange={(event) => onUpdateLayer(layer.id, { nickname: event.target.value })} placeholder="昵称" />
-        <Textarea value={layer.message} onChange={(event) => onUpdateLayer(layer.id, { message: event.target.value })} placeholder="消息内容" rows={2} resize="none" />
+        <Textarea value={layer.message} onChange={(event) => onUpdateLayer(layer.id, { message: event.target.value })} placeholder="消息内容" rows={2} className="resize-none" />
       </CardContent>
     </Card>
   );

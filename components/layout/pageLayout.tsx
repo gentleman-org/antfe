@@ -1,13 +1,17 @@
-import React from 'react';
+import type { ReactNode } from 'react';
 import Header from './header';
 import Footer from './footer';
 
-export default function PageLayout({ children }: { children: React.ReactNode }) {
+type PageLayoutProps = { children: ReactNode; footer?: ReactNode };
+
+export default function PageLayout({ children, footer }: PageLayoutProps): ReactNode {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-slate-950 dark:via-black dark:to-blue-950/30">
+    <div className="ant-page">
       <Header />
-      <main className="w-full">{children}</main>
-      <Footer />
+      <main className="flex-1" id="main">
+        {children}
+      </main>
+      {footer ?? <Footer />}
     </div>
   );
 }

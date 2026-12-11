@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button } from '~/components/ui/button';
-import { Textarea } from '~/components/ui/textarea';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card';
+import { Button, ButtonLink } from '~/components/baseui/button';
+import { Textarea } from '~/components/baseui/textarea';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/baseui/card';
 import { Copy, ArrowUpDown, ArrowLeft } from 'lucide-react';
 import PageLayout from '~/components/layout/pageLayout';
 import { Link } from '~/lib/i18n/navigation';
@@ -19,11 +19,11 @@ export default function Base64Page() {
     try {
       if (isEncoding) {
         // Encode to Base64
-        const encoded = btoa(input);
+        const encoded = btoa(Array.from(new TextEncoder().encode(input), (byte) => String.fromCharCode(byte)).join(''));
         setOutput(encoded);
       } else {
         // Decode from Base64
-        const decoded = atob(input);
+        const decoded = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(input), (char) => char.charCodeAt(0)));
         setOutput(decoded);
       }
     } catch {
@@ -43,20 +43,18 @@ export default function Base64Page() {
 
   return (
     <PageLayout>
-      <div className="container mx-auto max-w-4xl px-4 py-8">
+      <div className="ant-content max-w-5xl">
         {/* Back Button */}
         <div className="mb-6">
-          <Button variant="outline" asChild>
-            <Link href="/tools" className="flex items-center gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              {t('backToTools')}
-            </Link>
-          </Button>
+          <ButtonLink variant="outline" render={<Link href="/tools" />} className="flex items-center gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            {t('backToTools')}
+          </ButtonLink>
         </div>
 
-        <div className="mb-8 text-center">
+        <div className="border-border mb-8 border-b pb-6">
           <h1 className="mb-2 text-3xl font-bold">{t('title')}</h1>
-          <p className="text-gray-600 dark:text-gray-400">{t('description')}</p>
+          <p className="text-muted-foreground">{t('description')}</p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -65,7 +63,7 @@ export default function Base64Page() {
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 {isEncoding ? t('plainTextInput') : t('base64Input')}
-                <Button variant="outline" size="sm" onClick={handleSwap} className="flex items-center gap-2">
+                <Button variant="outline" size="small" onClick={handleSwap} className="flex items-center gap-2">
                   <ArrowUpDown className="h-4 w-4" />
                   {t('swap')}
                 </Button>
@@ -91,7 +89,7 @@ export default function Base64Page() {
               <CardTitle className="flex items-center justify-between">
                 {isEncoding ? t('base64Output') : t('plainTextOutput')}
                 {output && (
-                  <Button variant="outline" size="sm" onClick={() => copyToClipboard(output)} className="flex items-center gap-2">
+                  <Button variant="outline" size="small" onClick={() => copyToClipboard(output)} className="flex items-center gap-2">
                     <Copy className="h-4 w-4" />
                     {t('copy')}
                   </Button>

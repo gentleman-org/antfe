@@ -1,4 +1,4 @@
-import { Button } from '~/components/ui/button';
+import { ButtonLink } from '~/components/baseui/button';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
 
 export interface SocialLinksProps {
@@ -19,12 +19,16 @@ export default function SocialLinks({ github, twitter, linkedin, email }: Social
   return (
     <div className="my-6 flex flex-wrap gap-4">
       {links.map(({ href, icon: Icon, label, platform }) => (
-        <Button key={platform} variant="outline" size="sm" asChild className="gap-2">
-          <a href={href} target={platform !== 'email' ? '_blank' : undefined} rel={platform !== 'email' ? 'noopener noreferrer' : undefined} className="flex items-center gap-2">
-            <Icon className="h-4 w-4" />
-            {label}
-          </a>
-        </Button>
+        <ButtonLink
+          key={platform}
+          variant="outline"
+          size="small"
+          href={href}
+          target={platform !== 'email' ? '_blank' : undefined}
+          rel={platform !== 'email' ? 'noopener noreferrer' : undefined}>
+          <Icon className="h-4 w-4" />
+          {label}
+        </ButtonLink>
       ))}
     </div>
   );

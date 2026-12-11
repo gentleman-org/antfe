@@ -12,7 +12,7 @@
 
 ### Frontend Framework
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwind-css) ![Base UI](https://img.shields.io/badge/Base_UI-000000?style=flat) ![SWR](https://img.shields.io/badge/SWR-000000?style=flat&logo=vercel) ![Next-intl](https://img.shields.io/badge/Next--intl-000000?style=flat) ![Serwist](https://img.shields.io/badge/Serwist-000000?style=flat)
 
 ---
 
@@ -29,7 +29,7 @@ antfe/
 │   ├── manifest.ts              # PWA manifest
 │   └── sw.ts                    # Service Worker
 ├── components/                   # React components
-│   ├── ui/                      # Shadcn UI components
+│   ├── baseui/                      # Base UI components
 │   ├── layout/                  # Layout components
 │   │   ├── header.tsx           # Community navigation
 │   │   ├── footer.tsx           # Footer
@@ -49,80 +49,17 @@ antfe/
 
 ---
 
-## ✨ Community Features
+## Community
 
-### 🤝 Technical Exchange
-
-- **Technical Discussions**: Participate in in-depth discussions on various programming languages and technology frameworks
-- **Experience Sharing**: Share project experiences, best practices, and lessons learned
-- **Code Reviews**: Get code feedback and suggestions from community members
-
-### 🌍 Open Source Projects
-
-- **Project Showcase**: Showcase your open source projects and gain community attention
-- **Collaborative Development**: Build interesting projects with other developers
-- **Skill Enhancement**: Improve programming skills by participating in open source projects
-
-### 💼 Career Development
-
-- **Interview Guidance**: Get technical interview experience and advice
-- **Career Planning**: Discuss career development paths with senior developers
-- **Talent Recommendations**: Discover excellent job opportunities and talent
-
-### 📚 Learning Resources
-
-- **Technical Articles**: Read high-quality technical articles shared by community members
-- **Online Courses**: Participate in technical training and seminars organized by the community
-- **Development Tools**: Discover and share useful development tools and resources
-
----
+- `/{locale}/community` shows the latest and following timelines, with short updates, long articles and photos.
+- `/{locale}/projects` provides a searchable directory, project links, screenshots and tags.
+- `/{locale}/activities` shows upcoming and past events in their original time zones, with venue and registration details.
+- The three sections share comments, single-level replies, likes, bookmarks and published revisions. Posts, descriptions and comments use plain text. Photos are uploaded separately.
+- Set `COMMUNITY_API_ORIGIN` to the antrs service URL before running Next.js. Initialize the API with its current migrations on an empty UTF-8 PostgreSQL database.
 
 ## 🏠 Personal Homepage
 
-Every community member can build their own personal homepage, which will be displayed in the community. This is a space to showcase yourself!
-
-### How to Add Your Homepage
-
-1. **Add Your Info**:
-   - Open the `me.json` file in the root directory.
-   - Add a new JSON object with your information. Please refer to the existing format.
-   - name: Your nickname
-   - path: Your route path
-   - type: Optional: `nextjs`/`markdown`/`iframe` (markdown support coming soon)
-   - description: Description
-   - avatar: Avatar
-   - tags: Your personal tags
-   - links: Your links. Icon can be an online image
-
-   ```json
-   {
-     "name": "vadxq",
-     "path": "vadxq",
-     "type": "nextjs",
-     "description": "A developer who loves to code and build things.",
-     "avatar": "https://avatars.githubusercontent.com/u/123456789?v=4",
-     "tags": ["developer", "frontend", "backend", "fullstack"],
-     "links": [
-       {
-         "name": "GitHub",
-         "icon": "Github",
-         "url": "https://github.com/vadxq"
-       }
-     ]
-   }
-   ```
-
-2. **Create Your Directory**:
-   - In the `app/(me)/` directory, create a new folder with your GitHub username (e.g., `app/(me)/your_username/`).
-   - This directory is entirely yours to manage.
-
-3. **Build Your Page**:
-   You have complete freedom in how you build your page. Here are a few options:
-   - **Next.js Page**: Create a `page.tsx` file and build your page with React components.
-   - **iframe**: Embed your existing personal website using an `iframe`.
-   - **MDX**: Write your page content using Markdown.
-
-We encourage you to be creative and make your personal page unique!
+Choose a homepage template in Settings or submit an MDX PR following the contribution guide. [Profiles](profiles/README.md)
 
 ---
 

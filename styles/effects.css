@@ -1,0 +1,108 @@
+/* 高级效果独立呈现；颜色与高度复用基础token，禁止覆盖基础控件的统一状态。 */
+/* 双层背景绘制真实 1px 渐变边框，不叠加可能遮挡文字或焦点的伪元素。 */
+.effects-gradient-button {
+  --gradient-button-face: var(--surface);
+  border-color: transparent;
+  color: var(--foreground);
+  background:
+    linear-gradient(var(--gradient-button-face), var(--gradient-button-face)) padding-box,
+    var(--gradient-accent) border-box;
+  background-color: var(--gradient-button-face);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+  transition:
+    box-shadow var(--duration-standard) var(--ease-standard),
+    filter var(--duration-fast),
+    transform var(--duration-fast) var(--ease-standard);
+}
+/* 只有可操作的桌面悬停才发光，触屏和禁用态不会留下悬停装饰。 */
+@media (hover: hover) {
+  .effects-gradient-button:hover:not(:disabled, [data-disabled], [aria-disabled='true']) {
+    --gradient-button-face: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    filter: brightness(1.06);
+    box-shadow:
+      0 0 18px color-mix(in srgb, var(--primary) 16%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 7%, transparent);
+  }
+}
+.effects-gradient-button:active:not(:disabled, [data-disabled], [aria-disabled='true']) {
+  transform: scale(0.97);
+}
+/* 纯 CSS 特效也遵循工作台和系统的减少动态约定。 */
+:root[data-motion='none'] .effects-gradient-button:active,
+[data-motion='none'] .effects-gradient-button:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .effects-gradient-button:active {
+    transform: none;
+  }
+}
+/* 高对比模式使用系统可见边框，渐变透明边框不承担唯一操作边界。 */
+@media (forced-colors: active) {
+  .effects-gradient-button {
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+}
+.effects-magnetic {
+  max-width: 100%;
+  padding: 24px;
+}
+.effects-metallic {
+  background: linear-gradient(115deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--surface-raised)), var(--primary));
+  box-shadow: inset 0 1px 0 #fff4;
+}
+.effects-elastic {
+  width: 100%;
+  min-width: 0;
+}
+.effects-hold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.effects-hold-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: left;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  pointer-events: none;
+}
+.effects-hold[data-reduced='true']:active {
+  transform: none;
+}
+.effects-swipe {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  outline: none;
+}
+.effects-swipe:focus-visible {
+  border-color: var(--primary);
+}
+.effects-swipe-actions {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--selection);
+}
+.effects-swipe-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  touch-action: pan-y;
+}

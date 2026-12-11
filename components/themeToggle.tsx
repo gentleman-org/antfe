@@ -1,51 +1,28 @@
 'use client';
 
 import { Moon, Sun } from 'lucide-react';
-import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
-import { Button } from '~/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '~/components/ui/dropdown-menu';
-
-function subscribe() {
-  return () => {};
-}
+import { Button } from '~/components/baseui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '~/components/baseui/dropdown-menu';
 
 export function ThemeToggle() {
-  const { theme: currentTheme, setTheme, resolvedTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false
-  );
+  const { theme, setTheme } = useTheme();
   const t = useTranslations('theme');
-
-  if (!mounted) {
-    return (
-      <Button variant="outline" size="icon">
-        <span className="sr-only">{t('toggleTheme')}</span>
-      </Button>
-    );
-  }
-
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          {resolvedTheme === 'dark' ? <Moon className="h-[1.2rem] w-[1.2rem]" /> : <Sun className="h-[1.2rem] w-[1.2rem]" />}
-          <span className="sr-only">{t('toggleTheme')}</span>
-        </Button>
+      <DropdownMenuTrigger render={<Button variant="ghost" icon aria-label={t('toggleTheme')} />}>
+        <Moon className="hidden size-4 dark:block" />
+        <Sun className="size-4 dark:hidden" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          {t('light')} {currentTheme === 'light' && '✓'}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          {t('dark')} {currentTheme === 'dark' && '✓'}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          {t('system')} {currentTheme === 'system' && '✓'}
-        </DropdownMenuItem>
+        <DropdownMenuRadioGroup value={theme ?? 'system'} onValueChange={setTheme}>
+          {(['light', 'dark', 'system'] as const).map((option) => (
+            <DropdownMenuRadioItem key={option} value={option} closeOnClick>
+              {t(option)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
