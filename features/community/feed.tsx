@@ -1,5 +1,4 @@
-import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react';
-import { Alert } from '~/components/baseui/alert';
+import { ArrowUpRight, CalendarDays, CloudOff, Inbox, MapPin } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/baseui/avatar';
 import { Badge } from '~/components/baseui/badge';
 import { Surface } from '~/components/baseui/surface';
@@ -68,7 +67,7 @@ export function PostRows({ posts, locale }: { posts: Post[]; locale: string }) {
           <Author entry={post} locale={locale} />
           <div className="mt-3 min-w-0 sm:ml-12">
             {post.format === 'article' ? (
-              <Link href={contentHref(post)} className="group border-border block overflow-hidden rounded-xl border">
+              <Link href={contentHref(post)} className="group bg-muted block overflow-hidden rounded-(--radius-control)">
                 {post.media[0] && <MediaImage image={post.media[0]} className="aspect-3/1 w-full object-cover" />}
                 <div className="grid gap-2 px-4 py-3">
                   <h2 className="group-hover:text-primary font-semibold wrap-anywhere">{post.title}</h2>
@@ -200,9 +199,23 @@ export function ActivityRows({ items, locale }: { items: Activity[]; locale: str
 }
 
 export function EmptyItems({ children }: { children: React.ReactNode }) {
-  return <p className="text-muted-foreground px-4 py-10 text-center text-sm">{children}</p>;
+  return (
+    <div className="ant-empty-state" role="status">
+      <span className="ant-glyph">
+        <Inbox size={22} strokeWidth={1.6} aria-hidden="true" />
+      </span>
+      <p>{children}</p>
+    </div>
+  );
 }
 
 export function Unavailable({ zh }: { zh: boolean }) {
-  return <Alert role="status">{zh ? '暂时无法读取数据，请稍后再试。' : 'Temporarily unavailable. Try again shortly.'}</Alert>;
+  return (
+    <div className="ant-empty-state" role="status">
+      <span className="ant-glyph">
+        <CloudOff size={22} strokeWidth={1.6} aria-hidden="true" />
+      </span>
+      <p>{zh ? '暂时无法读取数据，请稍后再试。' : 'Temporarily unavailable. Try again shortly.'}</p>
+    </div>
+  );
 }

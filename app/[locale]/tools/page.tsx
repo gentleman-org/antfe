@@ -20,7 +20,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
             const Icon = tool.url.endsWith('base64') ? Code2 : ImageIcon;
             return (
               <Link href={tool.url} className="ant-row hover:text-primary flex items-start gap-4" key={tool.url}>
-                <span className="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-lg">
+                <span className="ant-glyph">
                   <Icon size={20} aria-hidden />
                 </span>
                 <div className="flex-1">

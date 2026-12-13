@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: '连接全球优秀开发者',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#3B82F6',
+    background_color: '#F7F6F2',
+    theme_color: '#F7F6F2',
     icons: [
       {
         src: '/icons/icon-192x192.png',

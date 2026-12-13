@@ -19,7 +19,7 @@ export default function LocaleSwitcherSelect({ defaultValue, label, options }: P
       value={defaultValue}
       disabled={pending}
       className="ant-locale"
-      size="small"
+      size="default"
       onChange={(event) => {
         const locale = event.currentTarget.value as Locale;
         startTransition(() => {

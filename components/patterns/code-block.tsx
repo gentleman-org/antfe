@@ -36,7 +36,7 @@ export function CodeBlock({ code, language, label, copyLabels }: CodeBlockProps)
         <span>{label}</span>
         <CopyButton value={code} labels={copyLabels} variant="ghost" size="small" />
       </figcaption>
-      <pre tabIndex={0} aria-label={label} className="overflow-x-auto p-4 text-xs leading-6">
+      <pre tabIndex={0} aria-label={label} className="overflow-x-auto p-4 text-sm leading-6">
         <code>{content}</code>
       </pre>
     </figure>

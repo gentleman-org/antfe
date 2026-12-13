@@ -1,5 +1,4 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
 import '~/styles/globals.css';
 import { NotificationProvider } from '~/components/baseui/toast';
@@ -11,24 +10,6 @@ import { SWRProvider } from '~/components/provider/swrProvider';
 import { PWAProvider } from '~/components/provider/pwaProvider';
 import Script from 'next/script';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-  display: 'swap', // ensure font display optimization
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  display: 'swap', // ensure font display optimization
-});
-
-// extract shared configuration as constant
-const THEME_COLORS = [
-  { media: '(prefers-color-scheme: light)', color: 'white' },
-  { media: '(prefers-color-scheme: dark)', color: '#141414' },
-];
-
 export const metadata: Metadata = {
   title: {
     default: 'AntFE',
@@ -37,13 +18,16 @@ export const metadata: Metadata = {
   description: 'Developer discussions, open source projects, and technology events.',
 };
 
-export function generateViewport() {
-  return {
-    width: 'device-width',
-    initialScale: 1,
-    themeColor: THEME_COLORS,
-  };
-}
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f6f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0c' },
+  ],
+  colorScheme: 'dark light',
+  viewportFit: 'cover',
+};
 
 export default async function LocaleLayout({
   children,
@@ -63,8 +47,8 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="antialiased">
         <PWAProvider>
           <NextIntlClientProvider messages={messages}>
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

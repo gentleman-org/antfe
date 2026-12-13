@@ -5,10 +5,10 @@ const swatches = [
   { zh: '选中状态', en: 'Selection', token: '--selection', color: 'bg-(--selection)' },
   { zh: '页面背景', en: 'Page background', token: '--background', color: 'bg-background' },
   { zh: '浮层背景', en: 'Overlay surface', token: '--surface-raised', color: 'bg-(--surface-raised)' },
-  { zh: '成功', en: 'Success', token: '--success', color: 'bg-(--success)' },
-  { zh: '警告', en: 'Warning', token: '--warning', color: 'bg-(--warning)' },
-  { zh: '危险', en: 'Danger', token: '--destructive', color: 'bg-destructive' },
-  { zh: '品牌渐变', en: 'Brand gradient', token: '--gradient-accent', color: 'bg-(image:--gradient-accent)' },
+  { zh: '石墨表面', en: 'Graphite surface', token: '--surface', color: 'bg-(--surface)' },
+  { zh: '次要文字', en: 'Secondary ink', token: '--text-secondary', color: 'bg-(--text-secondary)' },
+  { zh: '暖灰', en: 'Taupe', token: '--taupe', color: 'bg-(--taupe)' },
+  { zh: '板岩', en: 'Slate', token: '--slate', color: 'bg-(--slate)' },
 ] as const;
 
 export function DesignTokens({ zh }: { zh: boolean }): ReactNode {

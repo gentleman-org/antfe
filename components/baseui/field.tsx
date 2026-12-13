@@ -21,11 +21,11 @@ export function FieldLabel({ className, ...props }: ComponentProps<typeof Primit
 }
 
 export function FieldDescription({ className, ...props }: ComponentProps<typeof Primitive.Description>): ReactNode {
-  return <Primitive.Description data-slot="field-description" className={mergeClassName('text-muted-foreground text-sm', className)} {...props} />;
+  return <Primitive.Description data-slot="field-description" className={mergeClassName('text-muted-foreground text-xs', className)} {...props} />;
 }
 
 export function FieldError({ className, ...props }: ComponentProps<typeof Primitive.Error>): ReactNode {
-  return <Primitive.Error data-slot="field-error" className={mergeClassName('text-destructive text-sm', className)} {...props} />;
+  return <Primitive.Error data-slot="field-error" className={mergeClassName('text-destructive text-xs', className)} {...props} />;
 }
 
 export function FieldGroup({ className, ...props }: ComponentProps<'div'>): ReactNode {

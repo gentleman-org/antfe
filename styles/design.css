@@ -3,7 +3,7 @@
 .design-system {
   min-height: 100svh;
   padding: 32px 24px 64px;
-  background: color-mix(in oklab, var(--background) 92%, var(--selection));
+  background: var(--background);
   color: var(--foreground);
 }
 
@@ -20,33 +20,31 @@
   align-content: center;
   min-height: 184px;
   overflow: hidden;
-  border: 1px solid #ffffff22;
-  border-radius: 22px;
+  border-radius: 28px;
   padding: 28px clamp(20px, 5vw, 64px);
-  background: linear-gradient(110deg, #111536 16%, color-mix(in oklab, #131631 62%, var(--brand-blue)) 57%, color-mix(in oklab, #1d1533 66%, var(--brand-pink)));
-  color: #f8fafc;
+  background: var(--coal);
+  color: var(--foreground);
 }
 
 .design-masthead::after {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 43%;
+  inset: 0;
   background:
-    radial-gradient(circle, #dbeafe88 0 1px, transparent 1.5px) 0 0 / 22px 22px,
-    radial-gradient(circle at 70% 50%, color-mix(in oklab, var(--brand-violet) 36%, transparent), transparent 65%);
-  mask-image: linear-gradient(90deg, transparent, #000);
+    linear-gradient(90deg, color-mix(in srgb, var(--background) 90%, transparent), transparent),
+    linear-gradient(0deg, color-mix(in srgb, var(--background) 50%, transparent), transparent);
   content: '';
 }
 
 .design-masthead h1 {
-  font-size: clamp(2rem, 4vw + 1rem, 3.6rem);
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.12;
 }
 
 .design-masthead p {
-  color: #dbeafe;
+  color: var(--muted-foreground);
   font-size: 0.875rem;
 }
 
@@ -139,7 +137,7 @@
 
 .design-catalog a:hover,
 .design-catalog a[aria-current] {
-  background: var(--selection);
+  background: var(--surface-raised);
   color: var(--primary-text);
 }
 
@@ -195,7 +193,7 @@
 }
 
 .design-workspace-title h2 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: 24px;
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1.12;
@@ -205,7 +203,7 @@
 .design-workspace-title p {
   margin-top: 5px;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 12px;
 }
 
 .design-doc-link {
@@ -217,7 +215,7 @@
   border-radius: 8px;
   padding: 7px 10px;
   color: var(--primary-text);
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 
 .design-doc-link svg,
@@ -230,7 +228,7 @@
   flex-wrap: wrap;
   margin: 18px 0;
   color: var(--text-secondary);
-  font-size: 0.8125rem;
+  font-size: 12px;
 }
 
 .design-settings > div {
@@ -245,7 +243,7 @@
 }
 
 .design-preview-panel {
-  border: 1px solid var(--border);
+  overflow: hidden;
   border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: var(--shadow-resting);
@@ -274,7 +272,7 @@
   padding: 0 8px;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 
 .design-preview-tabs button[aria-selected='true'] {
@@ -298,7 +296,7 @@
 .design-preview {
   min-height: 252px;
   padding: clamp(16px, 4vw, 36px);
-  background: radial-gradient(circle at 85% 12%, var(--selection), transparent 42%);
+  background: var(--surface);
 }
 
 .design-preview:not([hidden]) {
@@ -321,7 +319,7 @@
   overflow: auto;
   max-height: 400px;
   padding: 16px;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .design-token-list {
@@ -350,11 +348,11 @@
 }
 
 .design-token-list strong {
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .design-token-list code {
   color: var(--text-muted);
-  font-size: 0.69rem;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -388,7 +386,7 @@
   }
   .design-masthead {
     min-height: 132px;
-    border-radius: 15px;
+    border-radius: 22px;
   }
   .design-button-variants {
     grid-template-columns: repeat(2, minmax(0, 1fr));

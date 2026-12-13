@@ -22,11 +22,11 @@ export function FormMessage({ message, kind, className }: FormMessageProps): Rea
           exit={{ height: 0, opacity: 0 }}
           transition={reduced ? INSTANT : springs.smooth}>
           {kind === 'error' ? (
-            <p role="alert" className={cn('text-destructive text-sm', className)}>
+            <p role="alert" className={cn('text-destructive text-xs', className)}>
               {message}
             </p>
           ) : (
-            <p role="status" className={cn('text-muted-foreground text-sm', className)}>
+            <p role="status" className={cn('text-muted-foreground text-xs', className)}>
               {message}
             </p>
           )}

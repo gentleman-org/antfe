@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { ChevronDown, Menu } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowUpRight, ChevronDown, Menu } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import LocaleSwitcher from '~/components/langSelect/localeSwitcher';
 import { ThemeToggle } from '~/components/themeToggle';
@@ -47,14 +46,12 @@ export default function Header(): ReactNode {
 
   return (
     <header className="ant-header">
-      <div className="ant-header-inner mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex shrink-0 items-center gap-1.5">
+      <div className="ant-header-inner ant-shell">
+        <div className="flex shrink-0 items-center">
           <Link href="/" className="ant-brand">
-            <Image src="/logo.png" alt="AntFE" width={96} height={63} className="h-9 w-auto object-contain" />
+            AntFE
+            <span className="ant-brand-dot" aria-hidden="true" />
           </Link>
-          <ButtonLink render={<Link href="/" />} variant="ghost" size="small" className="ant-mobile-home ant-nav-link px-1.5" aria-current={current('/')}>
-            {t('header.navigation.home')}
-          </ButtonLink>
         </div>
         <nav className="ant-desktop-nav" aria-label={navLabel}>
           {nav.map(({ href, title, external }) => (
@@ -69,7 +66,8 @@ export default function Header(): ReactNode {
             </ButtonLink>
           ))}
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" className="ant-nav-link px-2.5" aria-current={more.some(({ href }) => current(href)) ? 'page' : undefined} />}>
+            <DropdownMenuTrigger
+              render={<Button variant="ghost" size="default" className="ant-nav-link px-2.5" aria-current={more.some(({ href }) => current(href)) ? 'page' : undefined} />}>
               {zh ? '更多' : 'More'}
               <ChevronDown size={14} aria-hidden />
             </DropdownMenuTrigger>
@@ -85,14 +83,15 @@ export default function Header(): ReactNode {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher />
           <ThemeToggle />
-          <ButtonLink render={<Link href={account.href} />} className="ant-account" variant="outline" size="small" aria-current={current(account.href)}>
+          <ButtonLink render={<Link href={account.href} />} className="ant-account" variant="outline" size="default" aria-current={current(account.href)}>
             {account.title}
+            <ArrowUpRight size={14} aria-hidden="true" />
           </ButtonLink>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger render={<Button variant="ghost" icon className="ant-mobile-menu" aria-label={zh ? '打开导航' : 'Open menu'} />}>
               <Menu size={18} aria-hidden="true" />
             </SheetTrigger>
-            <SheetContent side="top" className="ant-mobile-drawer overflow-y-auto border-b p-4 sm:p-6">
+            <SheetContent side="top" className="ant-mobile-drawer overflow-y-auto p-5 sm:p-6">
               <SheetTitle className="px-3 text-sm font-semibold">{navLabel}</SheetTitle>
               <nav className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-1" aria-label={navLabel}>
                 {[...nav, ...more, account].map(({ href, title, external }) => (
@@ -101,6 +100,7 @@ export default function Header(): ReactNode {
                     render={<Link href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} />}
                     onClick={() => setMenuOpen(false)}
                     variant="ghost"
+                    size="default"
                     className="ant-nav-link justify-start px-3"
                     aria-current={current(href)}>
                     {title}

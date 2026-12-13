@@ -9,6 +9,7 @@ import { OTPField } from '~/components/baseui/otp-field';
 import { Alert } from '~/components/baseui/alert';
 import { request } from './api';
 import { saveToken, type Session } from './session';
+import { HeroArt } from '~/components/home/heroArt';
 
 const VERIFIER = 'antfe.oauth.verifier';
 
@@ -67,24 +68,29 @@ export function SignIn() {
     }
   }
   return (
-    <div className="ant-content grid max-w-md gap-6">
-      <h1 className="text-3xl font-bold">{zh ? '登录 AntFE' : 'Sign in to AntFE'}</h1>
-      <Button disabled={busy} onClick={github}>
-        <Github size={17} />
-        {zh ? '使用 GitHub 登录' : 'Continue with GitHub'}
-      </Button>
-      <form className="border-border grid gap-3 border-t pt-5" onSubmit={email}>
-        <label htmlFor="email-auth">{challenge ? (zh ? '验证码' : 'Verification code') : zh ? '已绑定邮箱' : 'Linked email'}</label>
-        {challenge ? (
-          <OTPField key="code" id="email-auth" name="code" label={zh ? '验证码' : 'Verification code'} length={6} validationType="numeric" required />
-        ) : (
-          <Input key="email" id="email-auth" name="email" type="email" autoComplete="email" required />
-        )}
-        <Button variant="outline" type="submit" disabled={busy}>
-          {challenge ? (zh ? '验证并登录' : 'Verify and sign in') : zh ? '发送验证码' : 'Send a code'}
+    <div className="ant-auth">
+      <div className="ant-auth-hero">
+        <HeroArt />
+        <h1>{zh ? '登录 AntFE' : 'Sign in to AntFE'}</h1>
+      </div>
+      <div className="ant-auth-form">
+        <Button size="large" disabled={busy} onClick={github}>
+          <Github size={17} />
+          {zh ? '使用 GitHub 登录' : 'Continue with GitHub'}
         </Button>
-      </form>
-      {error && <Alert variant="destructive">{error}</Alert>}
+        <form className="border-border grid gap-3 border-t pt-5" onSubmit={email}>
+          <label htmlFor="email-auth">{challenge ? (zh ? '验证码' : 'Verification code') : zh ? '已绑定邮箱' : 'Linked email'}</label>
+          {challenge ? (
+            <OTPField key="code" id="email-auth" name="code" label={zh ? '验证码' : 'Verification code'} length={6} validationType="numeric" required />
+          ) : (
+            <Input key="email" id="email-auth" name="email" type="email" autoComplete="email" required />
+          )}
+          <Button variant="outline" type="submit" disabled={busy}>
+            {challenge ? (zh ? '验证并登录' : 'Verify and sign in') : zh ? '发送验证码' : 'Send a code'}
+          </Button>
+        </form>
+        {error && <Alert variant="destructive">{error}</Alert>}
+      </div>
     </div>
   );
 }

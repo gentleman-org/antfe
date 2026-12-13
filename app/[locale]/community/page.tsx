@@ -17,17 +17,9 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   return (
     <PageLayout>
       <div className="ant-content">
-        <h1 className="sr-only">{zh ? '动态' : 'Timeline'}</h1>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <nav className="flex gap-2" aria-label={zh ? '动态筛选' : 'Timeline filters'}>
-            <ButtonLink render={<Link href="/community" scroll={false} />} variant={following ? 'ghost' : 'secondary'} aria-current={following ? undefined : 'page'}>
-              {zh ? '最新' : 'Latest'}
-            </ButtonLink>
-            <ButtonLink render={<Link href="/community?feed=following" scroll={false} />} variant={following ? 'secondary' : 'ghost'} aria-current={following ? 'page' : undefined}>
-              {zh ? '关注' : 'Following'}
-            </ButtonLink>
-          </nav>
-          <div className="ml-auto flex flex-wrap justify-end gap-2">
+        <div className="ant-page-heading">
+          <h1 className="ant-page-title">{zh ? '动态' : 'Timeline'}</h1>
+          <div className="flex flex-wrap gap-2">
             <ButtonLink variant="outline" render={<Link href="/community/new?format=article" />}>
               <Feather size={16} aria-hidden />
               {zh ? '写长文' : 'Write article'}
@@ -38,6 +30,14 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             </ButtonLink>
           </div>
         </div>
+        <nav className="ant-segments mb-6" aria-label={zh ? '动态筛选' : 'Timeline filters'}>
+          <ButtonLink render={<Link href="/community" scroll={false} />} variant="ghost" aria-current={following ? undefined : 'page'}>
+            {zh ? '最新' : 'Latest'}
+          </ButtonLink>
+          <ButtonLink render={<Link href="/community?feed=following" scroll={false} />} variant="ghost" aria-current={following ? 'page' : undefined}>
+            {zh ? '关注' : 'Following'}
+          </ButtonLink>
+        </nav>
         <Surface className="overflow-hidden">
           {following ? (
             <FollowingTimeline />

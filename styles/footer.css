@@ -1,0 +1,59 @@
+.ant-footer {
+  background: var(--muted);
+}
+.ant-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  padding-block: 48px;
+}
+.ant-footer-brand {
+  display: inline-block;
+  color: var(--foreground);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+.ant-footer-description {
+  margin-top: 16px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.ant-footer-join {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.ant-footer-copyright {
+  margin-top: 20px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.ant-footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.ant-footer-link {
+  display: inline-block;
+  padding-block: 3px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.ant-footer-link:hover {
+  color: var(--foreground);
+}
+@media (width < 40rem) {
+  .ant-footer-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 36px;
+  }
+  .ant-footer-links {
+    gap: 16px;
+  }
+}

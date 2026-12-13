@@ -19,25 +19,19 @@ export async function ProjectsPage({ cursor, q }: { cursor?: string; q?: string 
   return (
     <PageLayout>
       <div className="ant-content">
-        <h1 className="sr-only">{zh ? '项目' : 'Projects'}</h1>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <form role="search" action={'/' + locale + '/projects'} className="flex max-w-md min-w-0 flex-[1_0_14rem] gap-2">
-            <Input
-              type="search"
-              name="q"
-              defaultValue={q}
-              placeholder={zh ? '项目名称、简介或标签' : 'Name, description or tag'}
-              aria-label={zh ? '搜索项目' : 'Search projects'}
-            />
-            <Button type="submit" variant="outline" aria-label={zh ? '搜索' : 'Search'}>
-              <Search size={17} aria-hidden />
-            </Button>
-          </form>
-          <ButtonLink className="ml-auto" render={<Link href="/projects/new" />}>
+        <div className="ant-page-heading">
+          <h1 className="ant-page-title">{zh ? '开源项目' : 'Open-source projects'}</h1>
+          <ButtonLink render={<Link href="/projects/new" />}>
             <Plus size={17} aria-hidden />
             {zh ? '发布项目' : 'Publish project'}
           </ButtonLink>
         </div>
+        <form role="search" action={'/' + locale + '/projects'} className="mb-6 flex max-w-lg min-w-0 gap-2">
+          <Input type="search" name="q" defaultValue={q} placeholder={zh ? '项目名称、简介或标签' : 'Name, description or tag'} aria-label={zh ? '搜索项目' : 'Search projects'} />
+          <Button type="submit" variant="outline" aria-label={zh ? '搜索' : 'Search'}>
+            <Search size={17} aria-hidden />
+          </Button>
+        </form>
         {data ? <ProjectCards items={data.items} locale={locale} /> : <Unavailable zh={zh} />}
         {data?.nextCursor && (
           <ButtonLink variant="outline" className="mt-5" render={<Link href={'/projects?' + query} />}>
@@ -61,21 +55,21 @@ export async function ActivitiesPage({ cursor, period }: { cursor?: string; peri
   return (
     <PageLayout>
       <div className="ant-content">
-        <h1 className="sr-only">{zh ? '活动' : 'Events'}</h1>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <nav className="flex gap-2" aria-label={zh ? '活动时段' : 'Event periods'}>
-            <ButtonLink variant={past ? 'ghost' : 'secondary'} render={<Link href="/activities" />} aria-current={past ? undefined : 'page'}>
-              {zh ? '近期活动' : 'Upcoming'}
-            </ButtonLink>
-            <ButtonLink variant={past ? 'secondary' : 'ghost'} render={<Link href="/activities?period=past" />} aria-current={past ? 'page' : undefined}>
-              {zh ? '往期活动' : 'Past events'}
-            </ButtonLink>
-          </nav>
-          <ButtonLink className="ml-auto" render={<Link href="/activities/new" />}>
+        <div className="ant-page-heading">
+          <h1 className="ant-page-title">{zh ? '活动' : 'Events'}</h1>
+          <ButtonLink render={<Link href="/activities/new" />}>
             <Plus size={17} aria-hidden />
             {zh ? '发布活动' : 'Publish event'}
           </ButtonLink>
         </div>
+        <nav className="ant-segments mb-6" aria-label={zh ? '活动时段' : 'Event periods'}>
+          <ButtonLink variant="ghost" render={<Link href="/activities" />} aria-current={past ? undefined : 'page'}>
+            {zh ? '近期活动' : 'Upcoming'}
+          </ButtonLink>
+          <ButtonLink variant="ghost" render={<Link href="/activities?period=past" />} aria-current={past ? 'page' : undefined}>
+            {zh ? '往期活动' : 'Past events'}
+          </ButtonLink>
+        </nav>
         {data ? <ActivityRows items={data.items} locale={locale} /> : <Unavailable zh={zh} />}
         {data?.nextCursor && (
           <ButtonLink variant="outline" className="mt-5" render={<Link href={'/activities?' + query} />}>

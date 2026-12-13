@@ -4,7 +4,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, CalendarDays, Github, Messa
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ButtonLink } from '~/components/baseui/button';
 import { HeroArt } from '~/components/home/heroArt';
-import HomeFooter from '~/components/layout/homeFooter';
 import PageLayout from '~/components/layout/pageLayout';
 import { contentHref, contentLabel, type Activity, type Content, type Page, type Post, type Project } from '~/features/community/api';
 import { activityDate } from '~/features/community/feed';
@@ -34,7 +33,7 @@ export default async function Home(): Promise<ReactNode> {
     { name: zh ? '近期活动' : 'Upcoming events', href: '/activities', Icon: CalendarDays, items: events?.items, locale },
   ];
   return (
-    <PageLayout footer={<HomeFooter />}>
+    <PageLayout>
       <HomeHero zh={zh} />
       <section id="home-activity" className="home-activity" aria-labelledby="home-activity-title">
         <div className="home-shell">
@@ -63,7 +62,7 @@ function HomeHero({ zh }: { zh: boolean }): ReactNode {
             <span className="home-hero-title">{zh ? '开发者社区' : 'Developer Community'}</span>
           </h1>
           <p>{zh ? '分享技术经验，寻找开源项目，参加开发者活动。' : 'Share what you build, discover open-source projects, and meet other developers.'}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="home-hero-actions">
             <ButtonLink render={<Link href="/community" />} size="large" className="home-primary">
               {zh ? '浏览动态' : 'Browse timeline'}
               <ArrowRight aria-hidden="true" />
@@ -87,13 +86,17 @@ function HomeSection({ name, href, Icon, items, locale }: HomeSectionProps): Rea
   const zh: boolean = locale === 'zh-CN';
   return (
     <section className="home-feed">
-      <Icon className="text-primary size-5" aria-hidden="true" />
-      <h3 className="mt-4">
-        <Link href={href} className="home-feed-link">
-          {name}
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
-      </h3>
+      <div className="home-feed-heading">
+        <span className="ant-glyph">
+          <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
+        </span>
+        <h3>
+          <Link href={href} className="home-feed-link">
+            {name}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </h3>
+      </div>
       {items?.length ? (
         <ul className="divide-border mt-3 divide-y">
           {items.map((item) => (
@@ -106,7 +109,7 @@ function HomeSection({ name, href, Icon, items, locale }: HomeSectionProps): Rea
           ))}
         </ul>
       ) : (
-        <p className="text-muted-foreground mt-3 text-sm">{items ? (zh ? '暂无内容。' : 'No entries yet.') : zh ? '暂时无法读取。' : 'Temporarily unavailable.'}</p>
+        <p className="home-feed-empty">{items ? (zh ? '暂无内容。' : 'No entries yet.') : zh ? '暂时无法读取。' : 'Temporarily unavailable.'}</p>
       )}
     </section>
   );

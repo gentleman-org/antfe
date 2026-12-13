@@ -16,6 +16,7 @@ import { Preview } from './preview';
 import { ProfileExamples } from './profile-examples';
 import { UtilsExample } from './examples-utils';
 import { DesignTokens } from './tokens';
+import { HeroArt } from '~/components/home/heroArt';
 
 const Effects = dynamic(() => import('./effects'));
 const Extensions = dynamic(() => import('./extensions'));
@@ -69,6 +70,7 @@ export function DesignShowcase({ zh }: { zh: boolean }): ReactNode {
         <UIPortalContext value={portal}>
           <div className="design-shell">
             <header className="design-masthead">
+              <HeroArt />
               <h1>{zh ? '组件库' : 'Component library'}</h1>
               <p>{zh ? 'AntFE 设计系统' : 'AntFE design system'}</p>
             </header>
